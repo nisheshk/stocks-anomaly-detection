@@ -1,0 +1,24 @@
+{
+  "name": "@stocks-anomaly/shared",
+  "version": "1.0.0",
+  "description": "Shared utilities and types for the stocks anomaly detection system",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.0.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./types": "./types/index.js",
+    "./utils": "./utils/index.js"
+  }
+}

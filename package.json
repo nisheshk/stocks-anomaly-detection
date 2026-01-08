@@ -1,27 +1,51 @@
 {
-  "name": "stock-anomaly-detection",
+  "name": "stocks-anomaly-detection",
   "version": "1.0.0",
-  "description": "Stock trading anomaly detection system with Next.js frontend and FastAPI backend",
+  "description": "Stock Trading Anomaly Detection System",
+  "private": true,
   "scripts": {
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "cd backend && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8001",
-    "dev:frontend": "cd frontend && npm run dev",
-    "install:backend": "cd backend && uv sync",
-    "install:frontend": "cd frontend && npm install",
-    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:web": "cd apps/web && npm run dev",
+    "install:api": "cd apps/api && uv sync",
+    "install:web": "cd apps/web && npm install",
+    "install:all": "npm run install:api && npm run install:web",
+    "build": "npm run build:web",
+    "build:web": "cd apps/web && npm run build",
+    "start": "npm run start:web",
+    "start:web": "cd apps/web && npm start",
+    "lint": "npm run lint:web",
+    "lint:web": "cd apps/web && npm run lint",
+    "type-check": "npm run type-check:web",
+    "type-check:web": "cd apps/web && npx tsc --noEmit",
     "test": "echo 'Tests not yet implemented'",
-    "build": "echo 'Build not yet implemented'"
+    "test:api": "cd apps/api && python -m pytest",
+    "test:web": "cd apps/web && npm run test"
   },
+  "workspaces": [
+    "apps/*"
+  ],
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/nisheshk/stocks-anomaly-detection.git"
   },
+  "keywords": [
+    "stocks",
+    "trading",
+    "anomaly-detection",
+    "ai",
+    "fastapi",
+    "nextjs",
+    "databricks",
+    "spark"
+  ],
   "author": "nisheshk",
   "license": "MIT"
 }
