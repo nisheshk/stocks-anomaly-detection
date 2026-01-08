@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Enhanced Auth Form Styling */
+.auth-form-container {
+  position: relative;
+}
+
+/* Input field styling - comprehensive coverage */
+.auth-form-container input {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-gray-900 placeholder-gray-400 text-base bg-white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.auth-form-container input:focus {
+  @apply shadow-lg ring-2 ring-blue-500;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Button styling */
+.auth-form-container button[type="submit"],
+.auth-form-container button[data-testid*="submit"] {
+  @apply w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3.5 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transform hover:scale-[1.02] transition-all duration-200 shadow-lg text-base mt-6;
+}
+
+/* Label styling */
+.auth-form-container label {
+  @apply block text-sm font-semibold text-gray-700 mb-2;
+}
+
+/* Link styling */
+.auth-form-container a {
+  @apply text-blue-600 hover:text-blue-700 font-medium transition-colors duration-200;
+}
+
+/* Error message styling */
+.auth-form-container .error-message,
+.auth-form-container [role="alert"] {
+  @apply text-red-600 text-sm mt-2 bg-red-50 p-3 rounded-lg border border-red-200;
+}
+
+/* Form structure improvements */
+.auth-form-container > div {
+  @apply space-y-6;
+}
+
+.auth-form-container form > div {
+  @apply mb-6;
+}
+
+.auth-form-container form > div:last-child {
+  @apply mb-0;
+}
+
+/* Hide duplicate elements and fix layout */
+.auth-form-container p:has(a[href*="sign-up"]),
+.auth-form-container div:has(> a[href*="sign-up"]),
+.auth-form-container p:has(a[href*="sign-in"]),
+.auth-form-container div:has(> a[href*="sign-in"]) {
+  display: none !important;
+}
+
+/* Hide any unwanted "Account" text or similar labels */
+.auth-form-container > div > p:only-child:not(:has(a)),
+.auth-form-container > div > div > p:only-child:not(:has(a)) {
+  display: none !important;
+}
+
+/* Clean up form headers and labels */
+.auth-form-container h1,
+.auth-form-container h2,
+.auth-form-container h3 {
+  display: none !important;
+}
+
+/* Hide any standalone text that's not part of form fields */
+.auth-form-container > div > div:first-child > p:first-child:not(:has(input)):not(:has(a)):not(:has(button)) {
+  display: none !important;
+}
+
+/* Improve text layout to prevent overlapping */
+.auth-form-container > div > div {
+  @apply flex flex-col space-y-4;
+}
+
+/* Style the form sections */
+.auth-form-container > div > div > div {
+  @apply space-y-4;
+}
+
+/* Forgot password link */
+.auth-form-container a[href*="forgot"],
+.auth-form-container a[href*="reset"] {
+  @apply text-sm text-blue-600 hover:text-blue-700 font-medium;
+}
+
+/* Additional responsive improvements */
+.auth-form-container p {
+  @apply text-sm leading-relaxed;
+}
+
+.auth-form-container small {
+  @apply text-xs;
+}
+
+/* Touch target improvements for mobile */
+@media (max-width: 640px) {
+  .auth-form-container button,
+  .auth-form-container input {
+    min-height: 48px;
+  }
+  
+  .auth-form-container {
+    @apply text-sm;
+  }
+}
+
+/* Ensure proper spacing between form elements */
+.auth-form-container > div > * + * {
+  margin-top: 1.5rem;
+}
+
+/* Style the actual form container */
+.auth-form-container form {
+  @apply space-y-6;
+}
+
+/* Improve field containers */
+.auth-form-container div:has(> input) {
+  @apply space-y-2;
+}
+
+/* Style helper text */
+.auth-form-container div:has(> input) + div:has(> a) {
+  @apply text-right;
+}
+
+/* More specific targeting for Neon Auth UI components */
+.auth-form-container [data-testid*="auth"] {
+  @apply space-y-6;
+}
+
+/* Clean up form layout */
+.auth-form-container > div:first-child {
+  @apply space-y-6;
+}
+
+/* Target specific auth form elements */
+.auth-form-container div[class*="flex"] {
+  @apply space-y-0 gap-4;
+}
+
+/* Improve text positioning in auth forms */
+.auth-form-container div:has(> div > p) {
+  @apply space-y-3;
+}
+
+/* Ensure labels and inputs are properly spaced */
+.auth-form-container div:has(> label) {
+  @apply space-y-2 mb-4;
+}
+
+/* Style forgot password and similar links */
+.auth-form-container div:has(> a:only-child) {
+  @apply text-center mt-4;
+}
+
+/* Clean up any floating text */
+.auth-form-container > div > p:not(:has(a)),
+.auth-form-container > div > div > p:not(:has(a)):not(:has(input)) {
+  display: none !important;
+}
+
+/* Keep only necessary text elements */
+.auth-form-container p:has(a) {
+  @apply text-sm text-gray-600 text-center;
+}
+
+/* Ensure clean form layout */
+.auth-form-container > div:first-child {
+  @apply space-y-5;
+}
+
+/* Better control of form field containers */
+.auth-form-container div:has(> label + input) {
+  @apply space-y-2 mb-4;
+}
+
+/* Style forgot password links properly */
+.auth-form-container div:has(> a:only-child) a {
+  @apply text-xs text-blue-600 hover:text-blue-700 float-right mt-1;
+}
+
+/* Ensure proper button spacing */
+.auth-form-container button + div,
+.auth-form-container div:has(> button) + div {
+  @apply mt-6;
+}
+
+/* Enhanced User Dropdown Styling */
+.user-dropdown-container {
+  @apply relative z-50;
+}
+
+/* Style the UserButton component */
+.user-dropdown-container > div,
+.user-dropdown-container > button,
+.user-dropdown-container [role="button"] {
+  @apply flex items-center justify-center w-10 h-10 bg-gray-700/60 hover:bg-gray-600/70 rounded-full border border-gray-500/40 transition-all duration-200 cursor-pointer backdrop-blur-sm;
+}
+
+.user-dropdown-container > div:hover,
+.user-dropdown-container > button:hover,
+.user-dropdown-container [role="button"]:hover {
+  @apply shadow-lg border-gray-400/60 transform scale-105 bg-gray-600/80;
+}
+
+/* Style user avatar/icon inside the button */
+.user-dropdown-container img,
+.user-dropdown-container svg {
+  @apply w-6 h-6 rounded-full;
+}
+
+/* COMPLETELY OVERRIDE dropdown menu styling */
+.user-dropdown-container [role="menu"],
+.user-dropdown-container [data-testid*="dropdown"],
+.user-dropdown-container [data-radix-popper-content-wrapper],
+.user-dropdown-container div[class*="dropdown"] {
+  position: absolute !important;
+  right: 0 !important;
+  top: 100% !important;
+  margin-top: 12px !important;
+  min-width: 288px !important;
+  background: white !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(229, 231, 235, 0.8) !important;
+  padding: 12px 0 !important;
+  z-index: 60 !important;
+  transform-origin: top right !important;
+  animation: dropdownSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  backdrop-filter: blur(12px) !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Fix any nested positioning issues */
+.user-dropdown-container [role="menu"] > *,
+.user-dropdown-container [data-testid*="dropdown"] > * {
+  position: static !important;
+  transform: none !important;
+  z-index: auto !important;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* FORCE override for user info section - no overlapping */
+.user-dropdown-container div:first-child,
+.user-dropdown-container [role="menu"] > div:first-child {
+  padding: 16px !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Fix user name and email display */
+.user-dropdown-container div:first-child p:first-child,
+.user-dropdown-container [role="menu"] > div:first-child p:first-child {
+  font-weight: 700 !important;
+  color: #111827 !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.user-dropdown-container div:first-child p:last-child,
+.user-dropdown-container [role="menu"] > div:first-child p:last-child {
+  font-size: 14px !important;
+  color: #6b7280 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  margin-top: 4px !important;
+  padding: 0 !important;
+}
+
+/* Style all menu items properly */
+.user-dropdown-container [role="menuitem"],
+.user-dropdown-container a:not(:first-child),
+.user-dropdown-container button:not([role="button"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  border: 0 !important;
+  background: transparent !important;
+  transition: all 150ms ease !important;
+  position: relative !important;
+  z-index: 1 !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.user-dropdown-container [role="menuitem"]:hover,
+.user-dropdown-container a:not(:first-child):hover,
+.user-dropdown-container button:not([role="button"]):hover {
+  background-color: #f9fafb !important;
+  color: #111827 !important;
+}
+
+/* Style settings menu item */
+.user-dropdown-container [role="menuitem"]:has(svg),
+.user-dropdown-container button:has(svg):not([role="button"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.user-dropdown-container [role="menuitem"] svg,
+.user-dropdown-container button:not([role="button"]) svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: #6b7280 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Style logout/sign out button specifically */
+.user-dropdown-container [href*="sign-out"],
+.user-dropdown-container [data-testid*="logout"],
+.user-dropdown-container button:has([href*="sign-out"]),
+.user-dropdown-container [role="menuitem"]:last-child {
+  color: #dc2626 !important;
+  border-top: 1px solid #f3f4f6 !important;
+  margin-top: 8px !important;
+  padding-top: 12px !important;
+}
+
+.user-dropdown-container [role="menuitem"]:last-child:hover,
+.user-dropdown-container [href*="sign-out"]:hover {
+  background-color: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+
+.user-dropdown-container [role="menuitem"]:last-child svg {
+  color: #ef4444 !important;
+}
+
+/* Remove any conflicting positioning */
+.user-dropdown-container * {
+  position: static;
+}
+
+.user-dropdown-container [role="menu"],
+.user-dropdown-container [data-testid*="dropdown"] {
+  position: absolute !important;
+}
+
+/* Improve focus states for accessibility */
+.user-dropdown-container [role="button"]:focus,
+.user-dropdown-container [role="menuitem"]:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .user-dropdown-container [role="menu"],
+  .user-dropdown-container [data-testid*="dropdown"] {
+    min-width: 256px !important;
+    right: 0 !important;
+  }
+}
+
+/* Hide any duplicate or problematic elements */
+.user-dropdown-container div:empty,
+.user-dropdown-container p:empty {
+  display: none !important;
+}
+
+/* Ensure proper text rendering */
+.user-dropdown-container * {
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-smoothing: antialiased !important;
+}
